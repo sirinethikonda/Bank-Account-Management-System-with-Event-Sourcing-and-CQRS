@@ -39,7 +39,6 @@ public class JpaEventStore implements EventStore {
             event.setTimestamp(ZonedDateTime.now());
 
             EventEntity eventEntity = EventEntity.builder()
-                    .eventId(event.getId())
                     .aggregateId(aggregateId)
                     .aggregateType(aggregateType)
                     .eventType(event.getClass().getSimpleName())

@@ -16,7 +16,7 @@ public class BankAccount {
     public static final String AGGREGATE_TYPE = "BankAccount";
 
     private String id;
-    private int version = -1;
+    private int version = 0;
     private List<BaseEvent> uncommittedChanges = new ArrayList<>();
 
     // State
@@ -125,10 +125,12 @@ public class BankAccount {
             this.status = "CLOSED";
         }
 
-        this.version = event.getVersion();
-
         if (isNew) {
+            event.setVersion(this.version + 1);
+            this.version = event.getVersion();
             uncommittedChanges.add(event);
+        } else {
+            this.version = event.getVersion();
         }
     }
 
